@@ -22,6 +22,7 @@ After creating a token, HTTP requests, emails and DNSHooks can be [captured](/ap
 * `timeout` (int) amount of seconds to sleep before returning the response, max 30. Intended for testing timeouts, requests to tokens with timeouts are rate limited; a high timeout value will incur a lower rate limit.
 * `listen` (int) amount of seconds to listen for a response from the Set Response endpoint. `0` to disable, max `10`. Default `0`.
 * `expiry` (int) amount of seconds until token auto-expiration. Max value (and default for non-upgraded URLs) is 604800 (one week). Intended for e.g. automated testing pipelines. Leave out or set to `null` to disable.
+* `temporary` (bool, default false) - when using an API Key, this creates a token that is not associated with the Webhook.site account, and doesn't count towards the account quota. Intended for e.g. automated testing pipelines. When set to true, the `expiry` can be a maximum of 1 hour. If not using an API Key, `temporary` can only be `true`.
 * `request_limit` (int) - limits the request history of the Token, from 0 (no data stored on Webhook.site servers) to 10000 (default)
 * `cors` (bool) set to true will add CORS headers to the request so browsers will send cross-domain requests to the URL
 * `alias` (string, regex:`[a-zA-Z0-9-_]{3,32}`) allows setting the alias of the token.

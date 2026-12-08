@@ -26,6 +26,7 @@ Subscribe below to receive updates about improvements and new features on Webhoo
 
 ## 7 December 2026
 
+* API: Added the [parameter `temporary`](/api/tokens.html#request) when creating a Token. If you need a temporary testing URL and don't want or need to have it on your Webhook.site account, you can use the `temporary` property to create a temporary Token that doesn't count towards the Webhook.site account quota.
 * Due to abuse, we've added captcha and email verification for some uses of our free API. 
     * If you are creating Webhook.site URLs in the browser, you may be asked to complete a captcha.
     * If you are creating Webhook.site URLs via the API, you may be required to visit our verification portal and complete a captcha and/or email verification.
