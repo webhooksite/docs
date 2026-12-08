@@ -24,6 +24,13 @@ Subscribe below to receive updates about improvements and new features on Webhoo
 </form>
 </div>
 
+## 7 December 2026
+
+* Due to abuse, we've added captcha and email verification for some uses of our free API. 
+    * If you are creating Webhook.site URLs in the browser, you may be asked to complete a captcha.
+    * If you are creating Webhook.site URLs via the API, you may be required to visit our verification portal and complete a captcha and/or email verification.
+* All Webhook.site Accounts are exempt from all the previously listed verification schemes when using an API key.
+
 ## 7 November 2026
 
 * The special domains `ipv4.webhook.site` and `ipv6.webhook.site`, which respectively only works on IPv4 and IPv6, have been reintroduced.

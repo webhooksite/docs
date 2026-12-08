@@ -8,7 +8,7 @@ Simply, the token ID is the part after `https://webhook.site/` in the URL, or be
 ## Create token
 
 * Can require [authentication](/api/about.html#api-key).
-* Rate limit: 1 per minute (free); 60 per minute (Basic, Pro and Enterprise)
+* Rate limit: captcha and/or email verification, 20 requests per day (free); 60 requests per minute (subscribed Webhook.site accounts)
 
 **POST** `https://webhook.site/token`
 
