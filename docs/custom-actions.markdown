@@ -1,4 +1,4 @@
----
+BTCPRIZE---
 title: Custom Actions
 nav_order: 400
 ---
