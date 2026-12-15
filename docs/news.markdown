@@ -44,7 +44,7 @@ Subscribe below to receive updates about improvements and new features on Webhoo
 
 ## 6 November 2026
 
-* API: We've lowered the rate limit for the Create Token endpoint for free/anonymous users to 1 request per minute per IP address due to abuse. When using a Webhook.site account and [API Key](/api/about.html#api-key), the limit remains at 60 per minute. If you have a use case that requires custom rate limits, simply [Support](https://support.webhook.site) for more information.
+* API: We've lowered the rate limit for the Create Token endpoint for free/anonymous users to 1 request per minute per IP address due to abuse. When using a Webhook.site account and [API Key](/api/about.html#api-key), the limit remains at 60 per minute. If you have a use case that requires custom rate limits, simply [Support](https://webhook.baseticket.help) for more information.
 * API: Added an Expiry option when creating API Keys.
 * Frontend: AS Number and ISP name is now shown for incoming requests, emails and DNSHooks, and is available through the [API](/api/requests.html) as well.
 * Frontend: Email Checks are now shown in the Request Details table.
@@ -749,7 +749,7 @@ Subscribe below to receive updates about improvements and new features on Webhoo
 
 ## 21 May 2023
 
-* We've carried out an upgrade of some of the underlying software powering Webhook.site. As a result, Webhook.site should generally perform faster.<br>Beginning 10:45 UTC, there may have been instances of increased error rates. As of 12:00 UTC, these issues have been resolved. We apologize for the inconvenience. As always, if you experience issues with your Webhook.site URLs, Custom Actions, etc., please let us know at [support.webhook.site](https://support.webhook.site).
+* We've carried out an upgrade of some of the underlying software powering Webhook.site. As a result, Webhook.site should generally perform faster.<br>Beginning 10:45 UTC, there may have been instances of increased error rates. As of 12:00 UTC, these issues have been resolved. We apologize for the inconvenience. As always, if you experience issues with your Webhook.site URLs, Custom Actions, etc., please let us know at [webhook.baseticket.help](https://webhook.baseticket.help).
 
 ## 20 May 2023
 
@@ -929,7 +929,7 @@ Subscribe below to receive updates about improvements and new features on Webhoo
 
 ## 4 October 2021
 
-* Webhook.site now supports multiple sub-users on an account, with different access permissions, available to Webhook.site Enterprise users. For more information, please [contact us](https://support.webhook.site).
+* Webhook.site now supports multiple sub-users on an account, with different access permissions, available to Webhook.site Enterprise users. For more information, please [contact us](https://webhook.baseticket.help).
 
 ## 29 September 2021
 
@@ -1047,7 +1047,7 @@ Subscribe below to receive updates about improvements and new features on Webhoo
 ## 3 March 2021
 
 * Webhook.site Premium has changed name to Webhook.site Pro. Functionality, pricing and everything else remains the same; it's a cosmetic change.
-* More currencies are now supported for Webhook.site Pro subscriptions: GBP and EUR. To change the currency of an existing subscription, please contact [Webhook.site Support](https://support.webhook.site).
+* More currencies are now supported for Webhook.site Pro subscriptions: GBP and EUR. To change the currency of an existing subscription, please contact [Webhook.site Support](https://webhook.baseticket.help).
 * Custom Action output is now included in CSV Exports.
 
 ## 17 Feburary 2021
@@ -1064,7 +1064,7 @@ Subscribe below to receive updates about improvements and new features on Webhoo
 
 ## 31 January 2021
 
-* We have discontinued support for subscriptions via Patreon, who will need to create a new subscription. For more information please contact [support](https://support.webhook.site).
+* We have discontinued support for subscriptions via Patreon, who will need to create a new subscription. For more information please contact [support](https://webhook.baseticket.help).
 
 ## 19 January 2021
 

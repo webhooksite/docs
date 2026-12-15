@@ -48,8 +48,8 @@ Webhook.site Databases are powered by CockroachDB, providing a fault-tolerant, s
 |---------|--------------|--------------------|--------------------|-----------------|
 | Storage | 100 mb       | 1 gb               | 5 gb               | Custom          |
 | Tables  | 1            | 3                  | 10                 | Custom          |
-| Pricing | $0/mo        | $10/mo ($100/year) | $25/mo ($250/year) | Contact [Support](https://support.webhook.site) |
+| Pricing | $0/mo        | $10/mo ($100/year) | $25/mo ($250/year) | Contact [Support](https://webhook.baseticket.help) |
 
 To purchase or provision a Database, go to [Databases](https://webhook.site/control-panel/databases) in Control Panel.
 
-To upgrade a database instance, Contact [Support](https://support.webhook.site).
+To upgrade a database instance, Contact [Support](https://webhook.baseticket.help).

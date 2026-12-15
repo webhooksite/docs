@@ -37,7 +37,7 @@ Webhook.site is operated by Webhook ApS, a [registered corporation](https://data
 * Address: Skibsbyggerstræde 20 5. th, 5000 Odense, Denmark.
 * VAT number: DK 41561718.
 * Company owner & CEO: [Simon Fredsted](https://x.com/fredsted). 
-* Contact us via support@webhook.site or via the [support portal](https://support.webhook.site).
+* Contact us via support@webhook.site or via the [support portal](https://webhook.baseticket.help).
 
 ## What are some common uses for Webhook.site?
 
@@ -194,7 +194,7 @@ To hand over your account to a different business or individual you essentially 
 
 After this, you will no longer have access to your account and it is fully handed over.
 
-Alternatively, contact [Webhook.site Support](https://support.webhook.site) for help with transferring data to another Webhook.site account.
+Alternatively, contact [Webhook.site Support](https://webhook.baseticket.help) for help with transferring data to another Webhook.site account.
 
 ## I want to whitelist Webhook.site in our firewall, which IPs do you use?
 
@@ -238,7 +238,7 @@ Alternatively, at least on iPhones, you can use the [Send Email](/custom-actions
 
 After you've paid for and [created a subscription](https://webhook.site/register), you will receive an invoice via email.
 
-If you are an enterprise customer that wishes to buy a subscription via bank transfer, please contact [Support](https://support.webhook.site).
+If you are an enterprise customer that wishes to buy a subscription via bank transfer, please contact [Support](https://webhook.baseticket.help).
 
 ## I'm VAT exempt, how do I add my VAT number during checkout?
 
@@ -251,7 +251,7 @@ Click the "Add VAT Number" button:
 
 ## How do I add or change my company name and details for my invoice?
 
-If your Webhook.site subscription dates from before March 21, 2025, you use *Paddle Classic*. Some details can't be changed manually, however, and in that case you must reach out to [Webhook.site Support](https://support.webhook.site).
+If your Webhook.site subscription dates from before March 21, 2025, you use *Paddle Classic*. Some details can't be changed manually, however, and in that case you must reach out to [Webhook.site Support](https://webhook.baseticket.help).
 
 ### For customers using Paddle Classic
 
@@ -333,7 +333,7 @@ First, make sure that you have copied the correct URL, [see here](#im-getting-a-
 
 *For free users:* The URL has met the limit of the amount of requests it can receive. To unlock more requests, the URL must be associated with a Webhook.site Pro or Enterprise account. To associate a URL to your account, click Upgrade in the upper-right corner when logged in.
 
-*For Webhook.site Pro or Enterprise users:* If you're getting this error with a Webhook.site URL, the URL may have been automatically blocked due to an extraordinarily large amount of requests, as per the Fair Use guidelines in our Terms of Service. This is done to prevent a decrease in service level for our other customers. For more info, or to request a whitelisting, please contact [Support](https://support.webhook.site). If you're getting this error with a Webhook.site API endpoint, you have exceeded the API endpoint quota, and should implement e.g. a backoff strategy.
+*For Webhook.site Pro or Enterprise users:* If you're getting this error with a Webhook.site URL, the URL may have been automatically blocked due to an extraordinarily large amount of requests, as per the Fair Use guidelines in our Terms of Service. This is done to prevent a decrease in service level for our other customers. For more info, or to request a whitelisting, please contact [Support](https://webhook.baseticket.help). If you're getting this error with a Webhook.site API endpoint, you have exceeded the API endpoint quota, and should implement e.g. a backoff strategy.
 
 ## I'm getting a 413 Payload Too Large, what's wrong? / What's the request size limit?
 

@@ -403,7 +403,7 @@ Currently supported are:
 * MySQL/MariaDB
 * Microsoft SQL Server
 
-If your database server is not on the list, please [contact support](https://support.webhook.site).
+If your database server is not on the list, please [contact support](https://webhook.baseticket.help).
 
 #### Using Parameters
 
@@ -807,7 +807,7 @@ Code executed with the Webhook.site JavaScript action runs in a sandbox where th
   console.log(await response.text())
   ```
    
-Do you need a library that isn't listed here? Please <a href="https://support.webhook.site">contact support</a>!
+Do you need a library that isn't listed here? Please <a href="https://webhook.baseticket.help">contact support</a>!
 
 ### WebhookScript
 
@@ -1005,7 +1005,7 @@ The Dropbox integration has access to the entire contents of your dropbox, and c
 
 ## HubSpot
 
-With the HubSpot application, you can create Contacts in our HubSpot CRM system. (This action is new, and we're still exploring possibilities - if you want more capabilities for the HubSpot action, please [let us know](https://support.webhook.site)!)
+With the HubSpot application, you can create Contacts in our HubSpot CRM system. (This action is new, and we're still exploring possibilities - if you want more capabilities for the HubSpot action, please [let us know](https://webhook.baseticket.help)!)
 
 !["HubSpot" Custom Action screenshot](/images/hubspot_action.png)
 
