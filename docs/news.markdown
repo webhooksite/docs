@@ -24,6 +24,10 @@ Subscribe below to receive updates about improvements and new features on Webhoo
 </form>
 </div>
 
+## 17 December 2026
+
+* Added WebSocket examples for Go, Java, PHP, C, Swift and Rust. Updated JavaScript example to Socket.io v4.
+
 ## 13 December 2026
 
 * Custom Actions: Fixed an issue where importing and exporting workflows with Conditions actions would render them mismatched.
