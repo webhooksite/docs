@@ -24,6 +24,17 @@ Subscribe below to receive updates about improvements and new features on Webhoo
 </form>
 </div>
 
+## 21 December 2026
+
+* Global Variables: Added `secret` flag, which encrypts values and prevents them from showing in the Webhook.site interface.
+* Global Variables: Can now be associated with a group, which limits their visibility to Tokens that are associated with the same group. Global Variables without a group are shown everywhere like before.
+* Custom Actions editor: Variable Typeahead, which is activated when entering `$` in a supported field in the editor, now automatically looks up Global Variables.
+* Custom Actions: Added new [Google Sheets](/custom-actions/action-types.html#google-sheets) actions: Find Row, Upsert Row, Delete Rows, Clear Range, Create Spreadsheet, Add Worksheet, Find & Replace and Get Spreadsheet Info.
+* Google Sheets: Add Row, Update Row and Upsert Row now have a visual editor for values, and Add Row and Update Row can write multiple rows at once. Click *Load* next to the spreadsheet to pick worksheets and label cells with their column headers.
+* Google Sheets: Add Row can now write into the empty rows after a table instead of inserting rows, and can save where the rows were added to variables.
+* Google Sheets: Get Values can now use the first row as headers (e.g. `$values.0.Email$`), get unformatted values or formulas, and read by column.
+* Microsoft Excel: Add Rows now has a JSON editor in addition to the visual editor.
+
 ## 17 December 2026
 
 * Added WebSocket examples for Go, Java, PHP, C, Swift and Rust. Updated JavaScript example to Socket.io v4.

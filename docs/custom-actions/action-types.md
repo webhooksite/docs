@@ -863,9 +863,17 @@ Google Sheets Custom Actions lets you manipulate and retrieve values from a Goog
 
 The following Google Sheets Custom Actions are available:
 
-* Add Row - appends one or more new rows to an existing spreadsheet
-* Update Row - updates one or more cells in an existing spreadsheet
-* Get Values - retrieves one or more cell values from an existing spreadsheet
+* [Add Row](#add-row) - appends one or more new rows to a table in a spreadsheet
+* [Update Row](#update-row) - overwrites one or more cells or rows
+* [Get Values](#get-values) - retrieves cell values into variables
+* [Find Row](#find-row) - finds the first row where a column has a certain value
+* [Upsert Row](#upsert-row) - updates the row where a column has a certain value, or adds it if there is none
+* [Delete Rows](#delete-rows) - deletes one or more rows
+* [Clear Range](#clear-range) - clears the values of a range of cells
+* [Create Spreadsheet](#create-spreadsheet) - creates a new spreadsheet
+* [Add Worksheet](#add-worksheet) - adds a worksheet (tab), optionally as a copy of another worksheet
+* [Find & Replace](#find-replace) - replaces text in one or all worksheets
+* [Get Spreadsheet Info](#get-spreadsheet-info) - retrieves the spreadsheet title and its worksheets
 
 To start, you need to make sure that you have connected a Google account in the Control Panel, [available here](https://webhook.site/providers).
 
@@ -881,41 +889,128 @@ Quota exceeded for quota metric 'Write requests' and limit 'Write requests per m
 
 Therefore, for importing mass amounts of data in a short timespan, Google Sheets is not recommended. Instead, we recommend using the Database Query action.
 
-Additionally, Webhook.site will automatically disable Google Sheets actions that continously fail due to e.g. quota errors.
+Additionally, Webhook.site will automatically disable the Add Row, Update Row and Get Values actions if they fail in a way that won't fix itself (e.g. the spreadsheet was not found) or due to quota errors.
 
 ### Specifying the spreadsheet
 
 When specifying the spreadsheet, you can either just copy/paste the spreadsheet URL or enter the spreadsheet ID. Variables can be used to specify the spreadsheet.
 
+Click **Load** next to the spreadsheet to load its worksheets and column headers. The worksheets are then shown below the range and worksheet fields, and clicking one fills it in. The column headers (from the first row of the worksheet in the range) are used to label the cells in the value editor, and to pick a column in the *Find Row* and *Upsert Row* actions. Spreadsheets specified using variables can't be loaded in the editor.
+
 ### Ranges
 
-All actions must specify a range, which behaves similar in all actions. For the Add Row action, Google Sheets will automatically find a "table" (e.g. a homogenous mass of data) and add the values at the bottom. 
+Most actions specify a range. A range is the same query as in Google Sheets, e.g. to select A1-C3 in Worksheet "Example", enter `'Example'!A1:C3`. Without a worksheet name, the first worksheet is used.
 
-A range is the same query as in Google Sheets, e.g. to select A1-C3 in Worksheet "Example", enter `'Example'!A1:C3`.
+Ranges can contain variables, e.g. `A$found.row$` to point at the row found with the [Find Row](#find-row) action.
 
 ### Values
 
-When inserting or updating values, you can either enter a value in the text field, or supply multiple cells and/or rows using JSON. To insert two rows, the JSON would be `["cell 1", "cell 2"]`.
+The Add Row, Update Row and Upsert Row actions take the values to insert. These can be entered in two ways, which you can switch between using the **Visual** and **JSON** buttons:
 
-### Variables
+* **Visual**: Add rows and cells one at a time. Each cell is a text field, and is labeled with its column and header (after clicking **Load**).
+* **JSON**: Enter a single value to set one cell, a JSON array to set multiple cells in a row, e.g. `["cell 1", "cell 2"]`, or an array of arrays to set multiple rows, e.g. `[["row 1 cell 1", "row 1 cell 2"], ["row 2 cell 1"]]`.
 
-The Get Values Action allows you to define variables based on the output. Since this action can return multiple pieces of data, multiple variables are created.
+When switching from JSON to Visual, the value is converted: a single value becomes one cell, and numbers become text.
+
+Variables can be used in the values. When **Formula Mode** is checked, values are parsed like typing them into Google Sheets, so e.g. `=SUM(A1:A3)` becomes a formula and `1,234` a number. If not checked, values are inserted as-is.
+
+### Add Row
+
+Google Sheets automatically finds the "table" (e.g. a homogenous mass of data) at around the range, and adds the values at the bottom. Using *When Adding*, choose whether to insert new rows after the table (moving anything below the table down), or write into the empty rows after it.
+
+If a *Variable Name Prefix* is set, where the rows were added is saved to these variables:
+
+* `variable_name.range` - e.g. `Sheet1!A42:D43`
+* `variable_name.sheet` - the worksheet name
+* `variable_name.row` - the first row number, e.g. `42`
+* `variable_name.last_row` - the last row number, e.g. `43`
+
+### Update Row
+
+Overwrites the cells starting at the range with the values. Multiple rows can be updated at once.
+
+### Get Values
+
+The Get Values Action defines variables based on the values in the range. Since this action can return multiple pieces of data, multiple variables are created, named `variable_name.[row].[column]`, counted from 0.
 
 For example, if you select two columns and two rows, e.g. `A1:B2`, four variables would be defined:
 
 1. `variable_name.0.0` = value of A1
-1. `variable_name.0.1` = value of A2
-1. `variable_name.1.0` = value of B1
+1. `variable_name.0.1` = value of B1
+1. `variable_name.1.0` = value of A2
 1. `variable_name.1.1` = value of B2
 
 Additionally, the data is available in JSON, with the `variable_name.json` variable being defined, and continuing with the example above, would contain the following JSON:
 
 ```json
 [
-  ["A1","A2"],
-  ["B1","B2"]
+  ["A1","B1"],
+  ["A2","B2"]
 ]
 ```
+
+The following options are available:
+
+* **Values**: Get values as shown in the sheet (default), unformatted (e.g. `1234.5` instead of `$1,234.50`), or the formulas.
+* **Read By**: Read row by row (default), or column by column, which makes the variables `variable_name.[column].[row]`.
+* **First row is headers**: The first row of the range is used as headers. Data rows are counted from 0 below the headers, and each cell is also available by its header, e.g. `variable_name.0.Email`. The `variable_name.json` variable becomes a list of objects, e.g. `[{"Name": "Alice", "Email": "alice@example.com"}]`. Characters other than letters, numbers, `_`, `-` and spaces are replaced with `_` in header names.
+
+### Find Row
+
+Finds the first row in a table where a column equals a value, ignoring case and surrounding spaces.
+
+* **Table Range**: The table to search, e.g. `'Customers'!A:E`. The first row can be headers.
+* **Column**: The header name of the column to search, e.g. `Email`, or its column letter, e.g. `C`.
+* **Value**: The value to look for, e.g. `$request.query.email$`.
+
+The following variables are set:
+
+* `variable_name.found` - `true` if a row was found, otherwise `false`. Use it in a Conditions action with the *is true* or *is false* operator.
+* `variable_name.row` - the row number, e.g. `7`
+* `variable_name.range` - the range of the row, e.g. `'Customers'!A7:E7`
+* `variable_name.sheet` - the worksheet name
+* `variable_name.values.[column]` - each cell in the row, counted from 0
+* `variable_name.[header]` - each cell by its header, e.g. `variable_name.Email`
+* `variable_name.json` - the row as JSON, as an object if the table has headers
+
+The row number can then be used in other actions, e.g. in the range of Update Row (`A$found.row$`) or in Delete Rows.
+
+### Upsert Row
+
+Finds a row like [Find Row](#find-row), and overwrites it with the values, starting at the first column of the table. If no row is found, the values are added as a new row at the bottom of the table instead. This is useful for keeping one row per e.g. customer or order up to date.
+
+Upsert Row takes a single row of values. If a *Variable Name Prefix* is set, `variable_name.action` is set to `updated` or `added`, and the same variables as [Add Row](#add-row) describe where the row was written.
+
+### Delete Rows
+
+Deletes one or more rows, starting at a row number (1 is the first row). Rows below are moved up. If no worksheet is specified, the first worksheet is used. To delete a row found with Find Row, use `$found.row$` as the row number.
+
+### Clear Range
+
+Clears the values of the cells in the range, e.g. `'Sheet1'!A2:E100`. Formatting is kept.
+
+### Create Spreadsheet
+
+Creates a new spreadsheet in the Google account's Google Drive, with an optional comma-separated list of worksheet names. The spreadsheet ID and URL are saved to `variable_name.id` and `variable_name.url`, which can be used as the spreadsheet in other Google Sheets actions.
+
+### Add Worksheet
+
+Adds a worksheet (tab) to the spreadsheet. If *Copy From Worksheet* is set, that worksheet is duplicated instead, which is useful for e.g. a template worksheet with headers and formatting. Both names can contain variables, e.g. to create a worksheet per month.
+
+If *Do nothing if the worksheet already exists* is checked, the action succeeds without doing anything when a worksheet with the name exists; otherwise it's an error. If a *Variable Name Prefix* is set, `variable_name.sheet_id`, `variable_name.title` and `variable_name.created` (`false` if the worksheet already existed) are set.
+
+### Find & Replace
+
+Replaces text in one worksheet, or all worksheets if none is specified. The options are the same as in Google Sheets: *Match case*, *Match entire cell*, *Regular expression* (the replacement can use groups like `$1`) and *Search in formulas*. If a *Variable Name Prefix* is set, the number of cells and rows changed are saved to `variable_name.occurrences` and `variable_name.rows`.
+
+### Get Spreadsheet Info
+
+Retrieves information about the spreadsheet into these variables:
+
+* `variable_name.title`, `variable_name.url` and `variable_name.id`
+* `variable_name.sheet_count` - the number of worksheets
+* `variable_name.sheets.[index].title`, `.id`, `.rows` and `.columns` for each worksheet, counted from 0. The rows and columns are the size of the worksheet grid, including empty cells.
+* `variable_name.json` - all of the above as JSON
 
 ## Microsoft
 
@@ -930,6 +1025,8 @@ Using the Add Rows and Get Values actions, Webhook.site now allows using your Mi
 #### Add Rows
 
 To use the Add Rows function, the Microsoft API requires that data is inserted into a Table. Therefore, before starting, make sure you have a Table in your workbook, and enter the correct Table name.
+
+The rows can be entered one cell at a time using the **Visual** editor, or as JSON using the **JSON** editor: an array of rows, each an array of cells, e.g. `[["row 1 cell 1", "row 1 cell 2"], ["row 2 cell 1"]]`. When switching to Visual, the JSON is converted: a single array becomes one row, other values become a single cell, and numbers become text.
 
 <figure markdown="span">
   ![Finding Table name in Excel](/images/excel-table.png){ width="300" }

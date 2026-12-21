@@ -21,7 +21,7 @@ Given the source {"value": "example"}, jsonpath set to a blank string or $, and 
 
 ### `extract_xpath` – Extract XPath
 
-- `xpath`: **required**, string
+- `xpath`: string
 - `variable_name`: string
 - `source`: string
 - `default`: string
@@ -131,7 +131,7 @@ Sends a HTTP request and generates variables $http.content$, $http.status$, $htt
 - `headers`: nullable, string
 - `skip_ssl_verification`: nullable, bool
 - `variable_name`: string
-- `timeout`: nullable, numeric, max:60
+- `timeout`: nullable, numeric, max:60, min:1
 - `retry`: array
 - `retry.enabled`: nullable, bool
 - `retry.retries`: nullable, numeric, min:1, max:10
@@ -325,26 +325,122 @@ Runs JavaScript script in Node.js sandbox. Can interact with Variables using e.g
 
 ### `google_sheets_add_row` – Add Row
 
+Appends one or more rows after the table found at range. values is a single value, a JSON array of cells (one row), or a JSON array of arrays (multiple rows). insert_data_option INSERT_ROWS inserts new rows, OVERWRITE writes into empty cells after the table. If variable_name is set, sets variable_name.range, .sheet, .row (first row number) and .last_row.
+
 - `provider_id`: string, **required**
 - `spreadsheet_id`: string, **required**
 - `range`: string, **required**
 - `values`: string, **required**
 - `formula_mode`: bool
+- `insert_data_option`: nullable, string, in:INSERT_ROWS,OVERWRITE, default:INSERT_ROWS
+- `variable_name`: nullable, string
+
+### `google_sheets_add_worksheet` – Add Worksheet
+
+Adds a worksheet (tab) named title. If source_sheet is set, duplicates that worksheet instead of adding an empty one. If skip_existing is true, does nothing when a worksheet named title already exists (otherwise that is an error). If variable_name is set, sets variable_name.sheet_id, .title and .created (true/false).
+
+- `provider_id`: string, **required**
+- `spreadsheet_id`: string, **required**
+- `title`: string, **required**
+- `source_sheet`: nullable, string
+- `skip_existing`: nullable, bool
+- `variable_name`: nullable, string
+
+### `google_sheets_clear_range` – Clear Range
+
+Clears the values (not formatting) of the cells at range, e.g. Sheet1!A2:E100.
+
+- `provider_id`: string, **required**
+- `spreadsheet_id`: string, **required**
+- `range`: string, **required**
+
+### `google_sheets_create_spreadsheet` – Create Spreadsheet
+
+Creates a new spreadsheet in the Google account's Drive. sheets is an optional comma-separated list of worksheet names. Sets variable_name.id and variable_name.url, usable as spreadsheet_id in other Google Sheets actions.
+
+- `provider_id`: string, **required**
+- `title`: string, **required**
+- `sheets`: nullable, string
+- `variable_name`: string, **required**, default:spreadsheet
+
+### `google_sheets_delete_rows` – Delete Rows
+
+Deletes count rows (default 1) starting at row number row (1 is the first row) in the worksheet named sheet (default: the first worksheet). Rows below move up. Use with google_sheets_find_row, e.g. row $found.row$.
+
+- `provider_id`: string, **required**
+- `spreadsheet_id`: string, **required**
+- `sheet`: nullable, string
+- `row`: string, **required**
+- `count`: nullable, string, default:1
+
+### `google_sheets_find_replace` – Find & Replace
+
+Replaces find with replacement in the worksheet named sheet, or in all worksheets if sheet is empty. Options: match_case, match_entire_cell, search_by_regex (find is a regular expression and replacement may use $1), include_formulas. If variable_name is set, sets variable_name.occurrences and variable_name.rows (number changed).
+
+- `provider_id`: string, **required**
+- `spreadsheet_id`: string, **required**
+- `find`: string, **required**
+- `replacement`: nullable, string
+- `sheet`: nullable, string
+- `match_case`: nullable, bool
+- `match_entire_cell`: nullable, bool
+- `search_by_regex`: nullable, bool
+- `include_formulas`: nullable, bool
+- `variable_name`: nullable, string
+
+### `google_sheets_find_row` – Find Row
+
+Finds the first row in the table at range (e.g. Sheet1!A:E) where column equals value (trimmed, case-insensitive). column is a header name from the first row, or a column letter. Sets variable_name.found (true/false), .row (row number), .range, .sheet, .values.[index], .[header] for each header, and .json.
+
+- `provider_id`: string, **required**
+- `spreadsheet_id`: string, **required**
+- `range`: string, **required**
+- `column`: string, **required**
+- `value`: string, **required**
+- `variable_name`: string, **required**, default:found
+
+### `google_sheets_get_info` – Get Spreadsheet Info
+
+Gets the spreadsheet's title and worksheets. Sets variable_name.id, .title, .url, .sheet_count, .sheets.[index].title, .sheets.[index].id, .sheets.[index].rows, .sheets.[index].columns (grid size, not just filled cells) and .json.
+
+- `provider_id`: string, **required**
+- `spreadsheet_id`: string, **required**
+- `variable_name`: string, **required**, default:spreadsheet
 
 ### `google_sheets_get_values` – Get Values
+
+Reads the cells at range into variables named variable_name.[row].[column] (zero-based) and variable_name.json. If header_row is true, the first row is used as headers: data rows start at 0 and are also available as variable_name.[row].[header], and .json is a list of objects. value_render_option: FORMATTED_VALUE (as shown), UNFORMATTED_VALUE (raw numbers) or FORMULA. major_dimension COLUMNS reads column by column instead of row by row.
 
 - `provider_id`: string, **required**
 - `spreadsheet_id`: string, **required**
 - `range`: string, **required**
 - `variable_name`: **required**, string
+- `header_row`: nullable, bool
+- `value_render_option`: nullable, string, in:FORMATTED_VALUE,UNFORMATTED_VALUE,FORMULA, default:FORMATTED_VALUE
+- `major_dimension`: nullable, string, in:ROWS,COLUMNS, default:ROWS
 
 ### `google_sheets_update_row` – Update Row
+
+Overwrites cells starting at range. values is a single value, a JSON array of cells (one row), or a JSON array of arrays (multiple rows).
 
 - `provider_id`: string, **required**
 - `spreadsheet_id`: string, **required**
 - `range`: string, **required**
 - `values`: string, **required**
 - `formula_mode`: bool
+
+### `google_sheets_upsert_row` – Upsert Row
+
+Finds the first row in the table at range (e.g. Sheet1!A:E) where column equals value (like google_sheets_find_row) and overwrites it with values, or appends values as a new row if none matches. values is a JSON array of cells for one row. If variable_name is set, sets variable_name.action (updated/added), .range, .sheet, .row and .last_row.
+
+- `provider_id`: string, **required**
+- `spreadsheet_id`: string, **required**
+- `range`: string, **required**
+- `column`: string, **required**
+- `value`: string, **required**
+- `values`: string, **required**
+- `formula_mode`: nullable, bool
+- `variable_name`: nullable, string
 
 ## Microsoft Excel
 
@@ -531,4 +627,3 @@ Runs JavaScript script in Node.js sandbox. Can interact with Variables using e.g
 - `ssl`: boolean
 - `message`: string, **required**
 - `properties`: array
-
