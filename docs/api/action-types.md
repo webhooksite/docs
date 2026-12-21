@@ -446,19 +446,56 @@ Finds the first row in the table at range (e.g. Sheet1!A:E) where column equals 
 
 ### `microsoft_excel_add_rows` – Add Rows
 
+Adds rows to the Excel table named table. path is a path in the OneDrive (e.g. /Documents/Book.xlsx) or a sharing link to a file in OneDrive or SharePoint. values is an array of rows, each an array of cells. index is the zero-based table row to insert at (a number or variable); empty adds at the end.
+
 - `provider_id`: **required**, string
-- `path`: string
-- `table`: string
-- `index`: int
+- `path`: nullable, string
+- `table`: nullable, string
+- `index`: nullable
 - `values`: **required**, array
 
+### `microsoft_excel_find_row` – Find Row
+
+Finds the first row in the Excel table named table where column equals value (trimmed, case-insensitive). column is a column name, or a column letter. Sets variable_name.found (true/false), .row (worksheet row number), .index (zero-based table row), .range, .sheet, .values.[index], .[column name] for each column, and .json.
+
+- `provider_id`: **required**, string
+- `path`: **required**, string
+- `table`: **required**, string
+- `column`: **required**, string
+- `value`: **required**, string
+- `variable_name`: **required**, string, default:found
+
 ### `microsoft_excel_get_values` – Get Values
+
+Reads the cells at range (e.g. A1:B5) in worksheet into variables named variable_name.[row].[column] (zero-based) and variable_name.json. path is a path in the OneDrive (e.g. /Documents/Book.xlsx) or a sharing link to a file in OneDrive or SharePoint.
 
 - `provider_id`: **required**, string
 - `path`: **required**, string
 - `worksheet`: **required**, string
 - `range`: **required**, string
 - `variable_name`: **required**, string
+
+### `microsoft_excel_update_range` – Update Range
+
+Overwrites cells in worksheet, starting at the cell range (e.g. A2; a range like A2:C3 starts at A2). values is an array of rows, each an array of cells. Values starting with = are formulas. path is a path in the OneDrive (e.g. /Documents/Book.xlsx) or a sharing link to a file in OneDrive or SharePoint.
+
+- `provider_id`: **required**, string
+- `path`: **required**, string
+- `worksheet`: **required**, string
+- `range`: **required**, string
+- `values`: **required**, array
+
+### `microsoft_excel_upsert_row` – Upsert Row
+
+Finds the first row in the Excel table named table where column equals value (like microsoft_excel_find_row) and overwrites its first cells with values, or adds values as a new row at the end of the table if none matches. values is an array with a single row (an array of cells). If variable_name is set, sets variable_name.action (updated/added), .row (worksheet row number), .index (zero-based table row) and .sheet.
+
+- `provider_id`: **required**, string
+- `path`: **required**, string
+- `table`: **required**, string
+- `column`: **required**, string
+- `value`: **required**, string
+- `values`: **required**, array
+- `variable_name`: nullable, string
 
 ## Microsoft OneDrive
 

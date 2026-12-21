@@ -34,6 +34,10 @@ Subscribe below to receive updates about improvements and new features on Webhoo
 * Google Sheets: Add Row can now write into the empty rows after a table instead of inserting rows, and can save where the rows were added to variables.
 * Google Sheets: Get Values can now use the first row as headers (e.g. `$values.0.Email$`), get unformatted values or formulas, and read by column.
 * Microsoft Excel: Add Rows now has a JSON editor in addition to the visual editor.
+* Microsoft Excel: Added [Update Range, Find Row and Upsert Row](/custom-actions/action-types.html#excel) actions.
+* Microsoft Excel: Workbooks can now be specified using a sharing link, so workbooks in SharePoint, Microsoft Teams or shared with you can be used.
+* Microsoft Excel: Fixed an issue where paths, worksheet names or ranges containing special characters like `#` or `'` would fail. Add Rows' insert index can now be a variable.
+* Microsoft Excel and Google Sheets: Fixed an issue where Get Values wouldn't overwrite variables with the same name that were set earlier.
 
 ## 17 December 2026
 

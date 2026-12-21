@@ -1020,7 +1020,22 @@ With Webhook.site, you can now use your Microsoft account to upload and download
 
 ### Excel
 
-Using the Add Rows and Get Values actions, Webhook.site now allows using your Microsoft account to append and retrieve data from Excel worksheets in your OneDrive account.
+Using the Excel actions, Webhook.site allows using your Microsoft account to add, update, find and retrieve data in Excel workbooks. The following actions are available:
+
+* Add Rows - adds rows to a table
+* Get Values - retrieves cell values into variables
+* Update Range - overwrites cells, starting at a cell
+* Find Row - finds the first table row where a column has a certain value
+* Upsert Row - updates the table row where a column has a certain value, or adds it if there is none
+
+#### Specifying the workbook
+
+The workbook can be specified in two ways:
+
+* A path in your OneDrive, e.g. `/Documents/Orders.xlsx`
+* A sharing link, to use a workbook in any OneDrive or SharePoint you can access, e.g. a workbook in Microsoft Teams or shared with you. In Excel, click *Share* &rarr; *Copy link*, and paste the link.
+
+Both can contain variables.
 
 #### Add Rows
 
@@ -1039,6 +1054,37 @@ To create a table, select a range and click Insert -> Table.
   ![Creating a Table in Excel](/images/excel-create-table.png){ width="300" }
   <figcaption>Creating a Table in Excel</figcaption>
 </figure>
+
+#### Get Values
+
+Retrieves the values of a range (e.g. `A1:B5`) in a worksheet into variables named `variable_name.[row].[column]`, counted from 0, and `variable_name.json` with all values as JSON.
+
+#### Update Range
+
+Overwrites cells in a worksheet with one or more rows of values, starting at the *Start Cell*, e.g. `A2`. Values starting with `=` are formulas. Rows of different lengths are written one by one, so cells after a shorter row aren't changed.
+
+To update a row found with Find Row, use e.g. `A$found.row$` as the start cell.
+
+#### Find Row
+
+Finds the first row in a table where a column equals a value, ignoring case and surrounding spaces. The column is a column name of the table, e.g. `Email`, or a column letter, e.g. `C`.
+
+The following variables are set:
+
+* `variable_name.found` - `true` if a row was found, otherwise `false`. Use it in a Conditions action with the *is true* or *is false* operator.
+* `variable_name.row` - the worksheet row number, e.g. `7`
+* `variable_name.index` - the row in the table, counted from 0
+* `variable_name.range` - the range of the row, e.g. `Sheet1!A7:E7`
+* `variable_name.sheet` - the worksheet name
+* `variable_name.values.[column]` - each cell in the row, counted from 0
+* `variable_name.[column name]` - each cell by its column name, e.g. `variable_name.Email`
+* `variable_name.json` - the row as a JSON object
+
+#### Upsert Row
+
+Finds a table row like Find Row, and overwrites its first cells with the values. If no row is found, the values are added as a new row at the end of the table instead, with empty cells for any remaining columns. Upsert Row takes a single row of values.
+
+If a *Variable Name Prefix* is set, `variable_name.action` is set to `updated` or `added`, along with `variable_name.row`, `variable_name.index` and `variable_name.sheet`.
 
 #### Error: You do not have permissions to open this file in the browser
 
